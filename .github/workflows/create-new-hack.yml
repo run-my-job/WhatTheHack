@@ -1,6 +1,6 @@
 name: Create new hack
 
- 
+
 on:
   workflow_dispatch:
     inputs:
@@ -9,14 +9,16 @@ on:
         required: true
         default: YetAnotherHack
       numberOfChallenges:
-        description: The number of challenges you want (note that it is better to auto-generate more challenges than you think you will need, you can always delete the files later)
+        description: The number of challenges you want (note that it is better 
+          to auto-generate more challenges than you think you will need, you can
+          always delete the files later)
         required: true
         default: '3'
 jobs:
   createNewWhatTheHackTemplate:
-    runs-on: ubuntu-latest
-    permissions: 
-     contents: write
+    runs-on: puzl-ubuntu-latest
+    permissions:
+      contents: write
     env:
       BRANCH_NAME: xxx-${{ github.event.inputs.hackName }}
     steps:
@@ -27,7 +29,10 @@ jobs:
           git config user.email "<>"
           git checkout -b ${{ env.BRANCH_NAME }}
       - name: Generate WhatTheHack template stubs
-        run: ${{ github.workspace }}/.github/workflows/create-wth-template.sh -p ${{ github.workspace }} -c ${{ github.event.inputs.numberOfChallenges}} -n ${{ github.event.inputs.hackName }} -v -d
+        run: ${{ github.workspace }}/.github/workflows/create-wth-template.sh -p
+          ${{ github.workspace }} -c ${{ 
+          github.event.inputs.numberOfChallenges}} -n ${{ 
+          github.event.inputs.hackName }} -v -d
       - name: Push branch
         run: |
           git add *

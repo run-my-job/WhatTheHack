@@ -18,13 +18,14 @@ on:
 
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - run: echo "TAG=${{ inputs.hackathonName }}-$(date +'%Y.%m.%d')" >> $GITHUB_ENV
+      - run: echo "TAG=${{ inputs.hackathonName }}-$(date +'%Y.%m.%d')" >> 
+          $GITHUB_ENV
       - run: |
           cd ${{ inputs.hackathonName }}/${{ inputs.pathToStudentResources }}
           zip -r ${{ env.RESOURCES_FILENAME }} *
